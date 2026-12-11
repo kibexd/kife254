@@ -150,11 +150,13 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            <div className="md:col-span-3 contact-form-container">
+            <Card className="md:col-span-3 border-border/70">
+              <CardContent className="p-5 sm:p-8 contact-form-container">
+              <h2 className="text-xl font-semibold mb-6">Send a message</h2>
               <form
                 onSubmit={handleSubmit}
                 className={cn(
-                  "contact-form space-y-6",
+                  "contact-form space-y-5",
                   formState === "sending" && "sending",
                   formState === "sent" && "sent",
                 )}
@@ -255,7 +257,8 @@ export default function ContactPage() {
                   </Button>
                 </div>
               </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>

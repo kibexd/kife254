@@ -48,7 +48,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       {/* ── Folder-tab badge ── */}
       {/* Sits above the card like a physical folder tab, solid + clearly readable */}
-      <div className={`absolute top-0 left-5 z-20 flex items-center gap-1.5 px-3 py-1 rounded-t-lg text-[11px] font-bold shadow-lg select-none ${style.tab}`}>
+      <div className={`absolute top-0 left-4 z-20 flex items-center gap-1.5 max-w-[calc(100%-2rem)] px-3 py-1 rounded-t-lg text-[11px] font-bold leading-tight shadow-lg select-none ${style.tab}`}>
         <span className={`w-1.5 h-1.5 rounded-full ${style.dot} animate-pulse`} />
         {project.category}
       </div>
@@ -235,7 +235,7 @@ export default function ProjectsPage() {
             <div className="inline-flex items-center gap-2 text-xs font-semibold bg-primary/10 text-primary px-3 py-1.5 rounded-full mb-5 border border-primary/20">
               <Zap className="h-3 w-3" /> Portfolio
             </div>
-            <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-4 leading-none">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 leading-none">
               Projects
             </h1>
             <p className="text-muted-foreground max-w-md mx-auto text-base leading-relaxed">
@@ -271,14 +271,16 @@ export default function ProjectsPage() {
 
           {/* ── Tabs + filter ── */}
           <Tabs defaultValue="all" className="fade-in" style={{ animationDelay: "0.25s" }}>
-            <div className="flex flex-wrap justify-between items-center gap-3 mb-8">
-              <TabsList className="rounded-xl">
-                <TabsTrigger value="all">All</TabsTrigger>
-                <TabsTrigger value="completed">Completed</TabsTrigger>
-                <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-                <TabsTrigger value="web">Web</TabsTrigger>
-                <TabsTrigger value="erp">ERP</TabsTrigger>
-              </TabsList>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-between sm:items-center gap-3 mb-8">
+              <div className="overflow-x-auto pb-1">
+                <TabsList className="flex h-auto w-max gap-1 rounded-2xl bg-muted/70 p-1.5">
+                  <TabsTrigger value="all" className="rounded-full px-3.5 py-2">All</TabsTrigger>
+                  <TabsTrigger value="completed" className="rounded-full px-3.5 py-2">Completed</TabsTrigger>
+                  <TabsTrigger value="upcoming" className="rounded-full px-3.5 py-2">Upcoming</TabsTrigger>
+                  <TabsTrigger value="web" className="rounded-full px-3.5 py-2">Web</TabsTrigger>
+                  <TabsTrigger value="erp" className="rounded-full px-3.5 py-2">ERP</TabsTrigger>
+                </TabsList>
+              </div>
 
               <div className="flex gap-2">
                 {(["recent", "older"] as const).map((f) => (

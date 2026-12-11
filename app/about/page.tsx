@@ -10,7 +10,6 @@ import {
   Linkedin,
   X,
   Star,
-  Award,
   Briefcase,
   GraduationCap,
   Server,
@@ -162,25 +161,23 @@ export default function AboutPage() {
     {
       position: "Software Developer",
       company: "Coretec Solutions Africa",
-      years: "July 2024 - Present",
-      location: "Muthangari Drive, Westlands",
+      years: "October 2024 – Present",
+      location: "Nairobi",
       website: "https://coretecafrica.com",
       description: [
-        "Initially joined as Intern (July 2024 - September 2024), retained as Full-time Developer",
-        "Assisted in the development of an Automated Inventory Management System using Microsoft Business Central",
-        "Gained hands-on experience with REST APIs development and integration",
-        "Deployed Business Central with Docker and created pipelines in Azure DevOps (named 'deployments champion')",
-        "Contributed to the initial development of a Church Management System project",
-        "Learnt Docker containerization principles and basic implementation",
-        "Practiced API testing using Postman",
-        "Collaborated with the development team to understand business requirements and solution delivery",
+        "Joined as an intern (October 2024 – April 2025), then moved to a contract role from May 2025. Building and supporting Business Central for SACCOs and a government institution.",
+        "Shipped Board Portal, payments, loans, and reporting features for Balozi, Tramon, Stima, Tabasamu, and Waumini Saccos.",
+        "Fixed student management and course registration at the Kenya School of Governance.",
+        "Moved on-premises Business Central apps into Docker and built an Azure DevOps pipeline, cutting deployment time by about 40%.",
+        "Support CoopMIS plus ongoing work for Kenya Re, URA Uganda, and 15 SACCOs. Also convert Dynamics NAV systems to Business Central.",
       ],
       technologies: [
-        "Microsoft Dynamics Business Central",
-        "REST APIs",
-        "Docker basics",
-        "Postman for API testing",
-        "Version Control using Git/GitHub",
+        "Business Central",
+        "Dynamics NAV",
+        "Docker",
+        "Azure DevOps",
+        "APIs",
+        "SQL",
       ],
     },
     {
@@ -447,80 +444,80 @@ export default function AboutPage() {
           </div>
         )}
 
-        <div className="timeline-content bg-card rounded-lg border p-5 hover:shadow-md transition-shadow">
-          <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
-            <div>
-              <h3 className="font-semibold text-lg">
+        <div className="timeline-content rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-4">
+            <div className="min-w-0">
+              <h3 className="font-semibold text-lg leading-snug">
                 {type === "education"
                   ? (item as EducationItem).school
-                  : `${(item as ExperienceItem).position} at ${(item as ExperienceItem).company}`}
+                  : `${(item as ExperienceItem).position} · ${(item as ExperienceItem).company}`}
               </h3>
-              <p className="text-sm text-primary font-medium">{item.years}</p>
+              <p className="text-sm text-primary font-medium mt-1">{item.years}</p>
               {item.location && <p className="text-sm text-muted-foreground">{item.location}</p>}
               {item.website && (
                 <a
                   href={item.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-blue-500 hover:underline flex items-center gap-1 mt-1"
+                  className="text-sm text-primary/80 hover:text-primary hover:underline inline-flex items-center gap-1 mt-1"
                 >
-                  <Globe className="h-3 w-3" /> {item.website}
+                  <Globe className="h-3 w-3" /> {item.website.replace(/^https?:\/\//, "")}
                 </a>
               )}
             </div>
-            <div className="inline-flex px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+            <span className="inline-flex w-fit shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
               {type === "education" ? (item as EducationItem).degree : (item as ExperienceItem).position}
-            </div>
+            </span>
           </div>
 
-          <p className="text-muted-foreground mb-4">
-            {typeof item.description === "string" ? item.description : item.description[0]}
-          </p>
-
-          <div className="mt-4">
-            <h4 className="text-sm font-semibold mb-2 flex items-center">
-              <Award className="h-4 w-4 mr-2 text-primary" />
-              {type === "education" ? "Key Achievements" : "Responsibilities & Projects"}
-            </h4>
-            <ul className="space-y-2">
-              {(() => {
-                const detailsToMap: string[] = (() => {
-                  if (type === "education") {
-                    return (item as EducationItem).achievements;
-                  } else {
-                    const expItem = item as ExperienceItem;
-                    if (Array.isArray(expItem.projects)) {
-                      const projectsArray = expItem.projects;
-                      return projectsArray.map(p => p.name);
-                    } else if (Array.isArray(expItem.technologies)) {
-                      return expItem.technologies;
-                    } else if (Array.isArray(expItem.description)) {
-                      return expItem.description.slice(1);
-                    } else {
-                      return []; // Fallback to empty array
-                    }
-                  }
-                })();
-                return detailsToMap.map((detail: string, i: number) => (
-                  <motion.li
-                    key={i}
-                    className="fancy-list-item flex items-start gap-3"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                    transition={{ duration: 0.3, delay: 0.5 + i * 0.1 }}
-                  >
-                    <div className="relative">
-                      <div className="absolute top-1.5 left-1.5 w-2 h-2 bg-primary rounded-full animate-ping opacity-75"></div>
-                      <div className="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
-                        <div className="w-2 h-2 bg-primary rounded-full"></div>
-                      </div>
-                    </div>
-                    <span className="text-sm">{detail}</span>
-                  </motion.li>
-                ));
-              })()}
-            </ul>
-          </div>
+          {type === "education" ? (
+            <>
+              <p className="text-sm leading-relaxed text-muted-foreground">{(item as EducationItem).description}</p>
+              <ul className="mt-4 space-y-2">
+                {(item as EducationItem).achievements.map((detail) => (
+                  <li key={detail} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              <ul className="space-y-2.5">
+                {(item as ExperienceItem).description.map((detail) => (
+                  <li key={detail} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+              {(item as ExperienceItem).technologies && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {(item as ExperienceItem).technologies!.map((tech) => (
+                    <span key={tech} className="rounded-full border border-border/80 bg-muted/50 px-2.5 py-1 text-xs">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {(item as ExperienceItem).projects && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {(item as ExperienceItem).projects!.map((project) => (
+                    <a
+                      key={project.url}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 text-xs text-primary hover:bg-primary/10"
+                    >
+                      {project.name}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
       </motion.div>
     )
@@ -536,13 +533,13 @@ export default function AboutPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.5, delay: index * 0.1 }}
-        className="mb-6"
+        className="mb-4 rounded-2xl border border-border/70 bg-card/60 p-4 sm:p-5"
       >
         <div className="flex items-center gap-2 mb-3">
           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">{icon}</div>
-          <h3 className="font-semibold text-lg">{category}</h3>
+          <h3 className="font-semibold">{category}</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pl-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           {skills.map((skill: string, i: number) => (
             <motion.div
               key={i}
@@ -570,9 +567,9 @@ export default function AboutPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.5, delay: index * 0.1 }}
-        className="mb-6"
+        className="mb-4 rounded-2xl border border-border/70 p-4 sm:p-5"
       >
-        <h3 className="font-semibold text-lg mb-2">{source.title}</h3>
+        <h3 className="font-semibold mb-3">{source.title}</h3>
         {source.projects && (
           <ul className="space-y-2 mb-2">
             {source.projects.map((project: { name: string; url: string }, i: number) => (
@@ -652,7 +649,7 @@ export default function AboutPage() {
               src="/kife.jpg"
               alt="Enock Kibe"
               hoverSrc="/dp3.jpg"
-              className="relative w-full max-w-md h-[400px] mx-auto profile-image-container rounded-3xl overflow-hidden border-2"
+              className="relative w-full max-w-md aspect-[4/5] mx-auto profile-image-container rounded-3xl overflow-hidden border border-border/70"
               style={{ 
                 isolation: "isolate"
               }}
@@ -679,9 +676,8 @@ export default function AboutPage() {
                 </Button>
                 <Button variant="outline" className="apple-button glow-effect" asChild>
                   <a
-                    href="https://rxresu.me/kibexd/enock-kife-it-professional-cybersecurity-focus-safaricom-internship-applicant"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/Enock-Kibe-CV.docx"
+                    download
                   >
                     <Download className="mr-2 h-4 w-4" /> Download CV
                   </a>
@@ -689,15 +685,15 @@ export default function AboutPage() {
               </div>
 
               <div className="flex gap-4 pt-2">
-                <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
+                <Link href="https://github.com/kibexd" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
                   <Github className="h-5 w-5" />
                   <span className="sr-only">GitHub</span>
                 </Link>
-                <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
+                <Link href="https://x.com/kibe_xd" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
                   <X className="h-5 w-5" />
-                  <span className="sr-only">Twitter</span>
+                  <span className="sr-only">X</span>
                 </Link>
-                <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
+                <Link href="https://www.linkedin.com/in/enockkibe/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
                   <Linkedin className="h-5 w-5" />
                   <span className="sr-only">LinkedIn</span>
                 </Link>
@@ -711,13 +707,13 @@ export default function AboutPage() {
             style={{ animationDelay: "0.3s" }}
             onValueChange={setActiveTab}
           >
-            <div className="flex justify-center mb-8 overflow-x-auto pb-2">
-              <TabsList>
-                <TabsTrigger value="education">Education</TabsTrigger>
-                <TabsTrigger value="experience">Experience</TabsTrigger>
-                <TabsTrigger value="skills">Skills</TabsTrigger>
-                <TabsTrigger value="projects">Project Sources</TabsTrigger>
-                <TabsTrigger value="aspirations">Career Aspirations</TabsTrigger>
+            <div className="mb-8 overflow-x-auto pb-1">
+              <TabsList className="mx-auto flex h-auto w-max min-w-full sm:min-w-0 flex-nowrap justify-start sm:justify-center gap-1 rounded-2xl bg-muted/70 p-1.5">
+                <TabsTrigger value="education" className="rounded-full px-3.5 py-2">Education</TabsTrigger>
+                <TabsTrigger value="experience" className="rounded-full px-3.5 py-2">Experience</TabsTrigger>
+                <TabsTrigger value="skills" className="rounded-full px-3.5 py-2">Skills</TabsTrigger>
+                <TabsTrigger value="projects" className="rounded-full px-3.5 py-2">Projects</TabsTrigger>
+                <TabsTrigger value="aspirations" className="rounded-full px-3.5 py-2">Aspirations</TabsTrigger>
               </TabsList>
             </div>
 

@@ -26,18 +26,11 @@ export default function BlogPage() {
           {/* Coming Soon Banner */}
           <div className="mb-16 fade-in" style={{ animationDelay: "0.1s" }}>
             <Card className="overflow-hidden border-primary/20">
-              <div className="relative aspect-[21/9] bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10">
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                  <motion.h2
-                    className="text-3xl md:text-4xl font-bold mb-4"
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-                  >
-                    Coming Soon
-                  </motion.h2>
-                  <p className="text-lg text-muted-foreground max-w-2xl mb-6">
-                    I'm working on exciting new content for my blog. Subscribe to my newsletter to be notified when new
-                    articles are published.
+              <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 px-5 py-10 sm:px-8 sm:py-12">
+                <div className="flex flex-col items-center text-center">
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-3">Coming Soon</h2>
+                  <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-6 leading-relaxed">
+                    I'm working on new writing. Leave your email and I'll send a note when a post goes up.
                   </p>
                   <EnhancedNewsletterSubscription />
                 </div>
@@ -264,23 +257,23 @@ function WelcomeCarousel() {
   return (
     <div className="mb-12 fade-in">
       <Card className="overflow-hidden border-primary/20 relative">
-        <div className={`relative aspect-[21/9] bg-gradient-to-r ${slides[currentSlide].gradient}`}>
+        <div className={`relative bg-gradient-to-r ${slides[currentSlide].gradient}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
-              initial={{ opacity: 0, x: 300 }}
+              initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -300 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
+              className="flex flex-col items-center justify-center px-14 py-10 sm:px-16 sm:py-14 text-center"
             >
-              <div className="mb-6">
+              <div className="mb-4">
                 {slides[currentSlide].icon}
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
                 {slides[currentSlide].title}
               </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mb-6">
+              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-6 leading-relaxed">
                 {slides[currentSlide].description}
               </p>
               
@@ -366,7 +359,7 @@ function EnhancedNewsletterSubscription() {
 
   return (
     <motion.div
-      className="w-full max-w-lg bg-card border rounded-lg p-8 shadow-lg"
+      className="w-full max-w-lg bg-card border rounded-2xl p-5 sm:p-6 shadow-sm text-left"
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}

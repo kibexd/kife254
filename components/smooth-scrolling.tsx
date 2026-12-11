@@ -170,51 +170,6 @@ export function SmoothScrolling() {
       // Initialize animations
       initScrollAnimations()
 
-      // Custom scrollbar
-      const initCustomScrollbar = () => {
-        const scrollIndicator = document.createElement('div')
-        scrollIndicator.className = 'scroll-indicator'
-        scrollIndicator.style.cssText = `
-          position: fixed;
-          top: 0;
-          right: 0;
-          width: 4px;
-          height: 100vh;
-          background: linear-gradient(to bottom, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
-          z-index: 9990;
-          pointer-events: none;
-          border-radius: 2px;
-        `
-        
-        const scrollProgress = document.createElement('div')
-        scrollProgress.style.cssText = `
-          width: 100%;
-          height: 0%;
-          background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
-          border-radius: 2px;
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-          transition: box-shadow 0.3s ease;
-        `
-        
-        scrollIndicator.appendChild(scrollProgress)
-        document.body.appendChild(scrollIndicator)
-
-        ScrollTrigger.create({
-          trigger: document.body,
-          start: "top top",
-          end: "bottom bottom",
-          onUpdate: self => {
-            gsap.to(scrollProgress, {
-              height: `${self.progress * 100}%`,
-              duration: 0.3,
-              ease: "power2.out"
-            })
-          }
-        })
-      }
-
-      initCustomScrollbar()
-
       return () => {
         document.removeEventListener('wheel', handleWheel)
         document.removeEventListener('click', handleAnchorClick)

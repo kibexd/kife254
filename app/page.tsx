@@ -69,16 +69,9 @@ export default function Home() {
           100% { transform: translateX(0); }
         }
       `}</style>
-      <section 
-        className="container pb-2 min-h-screen flex items-center"
-        style={{ 
-          paddingTop: '0px !important',
-          marginTop: '0px !important',
-          padding: '0px 0px 8px 0px !important'
-        }}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-center w-full">
-          <div className="space-y-8 slide-in-left" style={{ textAlign: 'center', margin: '0 auto', maxWidth: '600px' }}>
+      <section className="container flex items-center pt-24 pb-12 lg:min-h-[calc(100vh-2.5rem)] lg:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-6 items-center w-full">
+          <div className="space-y-8 slide-in-left text-center mx-auto max-w-[600px]">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight group">
               <AnimatedText
                 englishText="Hi there"
@@ -107,11 +100,11 @@ export default function Home() {
               </span>
             </h2>
 
-            <p className="text-lg text-muted-foreground" style={{ maxWidth: '500px', margin: '0 auto', textAlign: 'center' }}>
+            <p className="text-lg text-muted-foreground max-w-[500px] mx-auto text-center px-2">
               Full Stack Developer specializing in Business Central 365, front-end web development, and ERP systems.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-4" style={{ justifyContent: 'center' }}>
+            <div className="flex flex-wrap gap-4 pt-4 justify-center px-2">
               <Button asChild className="apple-button glow-effect rounded-lg px-6 py-3 font-medium transition-all duration-300 hover:scale-105">
                 <Link href="/projects">
                   View Projects <ArrowRight className="ml-2 h-4 w-4" />
@@ -122,7 +115,7 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="flex gap-6 pt-6" style={{ justifyContent: 'center' }}>
+            <div className="flex gap-6 pt-6 justify-center">
               <Link href="https://github.com/kibexd" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors icon-hover">
                 <Github className="h-5 w-5" />
                 <span className="sr-only">GitHub</span>
@@ -142,11 +135,8 @@ export default function Home() {
             src="/kife 4k 1.jpeg"
             alt="Enock Kibe"
             hoverSrc="/kife 4k 1.jpeg"
-            className="relative w-full max-w-sm h-[350px] mx-auto lg:ml-auto slide-in-right profile-image-container rounded-3xl overflow-hidden border-2"
-            style={{ 
-              animationDelay: "0.2s",
-              isolation: "isolate"
-            }}
+            className="relative w-full max-w-[320px] sm:max-w-sm aspect-[4/5] mx-auto lg:ml-auto profile-image-container rounded-3xl overflow-hidden border border-border/70"
+            style={{ isolation: "isolate" }}
           />
         </div>
       </section>
@@ -177,52 +167,27 @@ export default function Home() {
             <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 max-w-6xl mx-auto">
             {[
-              { title: "Workers Rights Watch Website", image: "/wrw1.jpg", link: "https://workers-rights-watch-test.vercel.app", category: "Web Development", tags: "#react #nextjs" },
-              { title: "Umithio Consultancy Website", image: "/umithio.png", link: "/projects", category: "Consulting", tags: "#business #website" },
-              // { title: "Ivy's Website", image: "/ivy2.jpg", link: "/projects", category: "Portfolio", tags: "#personal #design" },
-              { title: "Decentralized Voting System", image: "/votez.png", link: "/projects", category: "Blockchain", tags: "#voting #decentralized" },
+              { title: "Workers Rights Watch Website", image: "/wrw1.jpg", link: "https://workers-rights-watch-test.vercel.app", category: "Web Development", tags: "React · Next.js" },
+              { title: "Umithio Consultancy Website", image: "/umithio.png", link: "/projects", category: "Consulting", tags: "Business · Website" },
+              { title: "Decentralized Voting System", image: "/votez.png", link: "/projects", category: "Blockchain", tags: "Voting · Decentralized" },
             ].map((project, index) => (
-              <Link href={project.link} key={index} className="group fade-in w-full sm:w-72 lg:w-72" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="relative h-64 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border border-slate-200/50 dark:border-slate-700/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-slate-900/20 dark:hover:shadow-slate-900/40">
-                  {/* Background Image */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+              <Link href={project.link} key={index} className="group fade-in block" style={{ animationDelay: `${index * 0.1}s` }}>
+                <article className="h-full rounded-2xl overflow-hidden border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+                  <div
+                    className="h-52 sm:h-44 bg-cover bg-center"
                     style={{ backgroundImage: `url(${project.image || "/placeholder.svg"})` }}
                   />
-                  
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent group-hover:from-black/40 group-hover:via-black/10 transition-all duration-500" />
-                  
-                  {/* Glassmorphism panels - only visible on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    {/* Top-left panel */}
-                    <div className="absolute top-3 left-3 bg-white/20 dark:bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/30 dark:border-white/20 shadow-lg">
-                      <div className="text-white text-lg font-bold mb-1">{String(index + 1).padStart(2, '0')}</div>
-                      <div className="text-white/80 text-xs font-medium">{project.tags}</div>
+                  <div className="p-4 sm:p-5 space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{project.category}</span>
+                      <span className="text-[11px] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
                     </div>
-                    
-                    {/* Top-right panel with icon */}
-                    <div className="absolute top-3 right-3 bg-white/20 dark:bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/30 dark:border-white/20 shadow-lg">
-                      <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-                        <div className="w-3 h-3 bg-blue-300 rounded-full"></div>
-                      </div>
-                    </div>
-                    
-                    {/* Bottom panel */}
-                    <div className="absolute bottom-3 left-3 right-3 bg-white/20 dark:bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/30 dark:border-white/20 shadow-lg">
-                      <div className="text-white text-sm font-semibold mb-1">{project.category}</div>
-                      <div className="text-white/80 text-xs font-medium truncate">{project.title}</div>
-                    </div>
+                    <h3 className="text-base font-semibold leading-snug">{project.title}</h3>
+                    <p className="text-xs text-muted-foreground">{project.tags}</p>
                   </div>
-                  
-                  {/* Default content - visible when not hovering */}
-                  <div className="absolute bottom-3 left-3 right-3 group-hover:opacity-0 transition-opacity duration-500">
-                    <div className="text-white text-sm font-semibold mb-1">{project.category}</div>
-                    <div className="text-white/80 text-xs font-medium truncate">{project.title}</div>
-                  </div>
-                </div>
+                </article>
               </Link>
             ))}
           </div>

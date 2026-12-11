@@ -160,6 +160,7 @@ export function Sidebar() {
           alt="Enock Kibe"
           hoverSrc="/kife 4k.jpeg"
           className="relative w-8 h-8 overflow-hidden rounded-xl mb-4 profile-image-container border-2 aspect-square"
+          sizes="64px"
           style={{ isolation: "isolate" }}
         />
         <h2 className="font-semibold text-lg text-hover">Enock Kibe</h2>

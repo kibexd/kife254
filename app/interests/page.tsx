@@ -307,9 +307,9 @@ export default function InterestsPage() {
           </div>
 
           <Tabs defaultValue="photos" className="fade-in" style={{ animationDelay: "0.2s" }}>
-            <div className="flex justify-center mb-8 overflow-x-auto pb-2">
-              <TabsList>
-                <TabsTrigger value="photos">
+            <div className="mb-8 overflow-x-auto pb-1">
+              <TabsList className="mx-auto flex h-auto w-max gap-1 rounded-2xl bg-muted/70 p-1.5">
+                <TabsTrigger value="photos" className="rounded-full px-4 py-2">
                   <Camera className="h-4 w-4 mr-2" />
                   Photos
                 </TabsTrigger>
@@ -325,7 +325,7 @@ export default function InterestsPage() {
                   <Code className="h-4 w-4 mr-2" />
                   Articles
                 </TabsTrigger> */}
-                <TabsTrigger value="verses">
+                <TabsTrigger value="verses" className="rounded-full px-4 py-2">
                   <Bible className="h-4 w-4 mr-2" />
                   Verses
                 </TabsTrigger>
@@ -333,27 +333,25 @@ export default function InterestsPage() {
             </div>
 
             <TabsContent value="photos" className="mt-0">
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {photos.map((photo, index) => (
-                  <div
+                  <button
                     key={index}
-                    className="group interest-item cursor-pointer"
+                    type="button"
+                    className="group interest-item cursor-pointer text-left rounded-2xl border border-border/70 bg-card overflow-hidden"
                     onClick={() => setSelectedImage(photo)}
                   >
                     <HoverImage
                       src={photo.image || "/placeholder.svg"}
                       alt={photo.title}
-                      className="aspect-square relative rounded-lg overflow-hidden"
-                    >
-                      <div className="absolute inset-0 interest-overlay flex flex-col justify-end p-4">
-                        <span className="inline-block text-xs font-medium bg-black/60 text-white backdrop-blur-sm px-2.5 py-1 rounded-full mb-2 w-fit">
-                          {photo.category}
-                        </span>
-                        <h3 className="font-medium text-white text-hover">{photo.title}</h3>
-                        <p className="text-xs text-white/80 mt-1">Click to view gallery</p>
-                      </div>
-                    </HoverImage>
-                  </div>
+                      className="aspect-[4/3] relative overflow-hidden"
+                    />
+                    <div className="p-4">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{photo.category}</span>
+                      <h3 className="mt-1 font-semibold leading-snug">{photo.title}</h3>
+                      <p className="mt-1.5 text-sm text-muted-foreground line-clamp-2">{photo.description}</p>
+                    </div>
+                  </button>
                 ))}
               </div>
             </TabsContent>
@@ -561,18 +559,18 @@ export default function InterestsPage() {
             </TabsContent>
 
             <TabsContent value="verses" className="mt-0">
-              <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {verses.map((verse, index) => (
-                  <Card key={index} className="overflow-hidden hover-lift">
-                    <CardContent className="p-6">
+                  <Card key={index} className="overflow-hidden border-border/70">
+                    <CardContent className="p-5 sm:p-6">
                       <div className="flex items-center mb-4">
-                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3 shrink-0">
                           <Bible className="h-5 w-5 text-primary" />
                         </div>
                         <h3 className="font-semibold">{verse.reference}</h3>
                       </div>
-                      <blockquote className="border-l-4 border-primary/30 pl-4 italic mb-4">"{verse.verse}"</blockquote>
-                      <p className="text-muted-foreground">{verse.reflection}</p>
+                      <blockquote className="border-l-2 border-primary/40 pl-4 text-sm sm:text-base leading-relaxed mb-4">“{verse.verse}”</blockquote>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{verse.reflection}</p>
                     </CardContent>
                   </Card>
                 ))}

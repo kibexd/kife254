@@ -95,46 +95,32 @@ export function QuoteDisplay() {
   }, [])
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <div className="flex flex-col items-center justify-center p-6 text-center w-full">
+    <div className="w-full max-w-3xl mx-auto px-1">
+      <div className="rounded-2xl border border-border/70 bg-card/80 shadow-sm backdrop-blur-sm px-6 py-8 sm:px-10 sm:py-10 text-center">
         <motion.div
-          className="mb-4 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
-          animate={{
-            rotate: isVisible ? [0, 10, 0] : 0,
-            scale: isVisible ? [1, 1.1, 1] : 1,
-          }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
+          className="mb-5 mx-auto w-11 h-11 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center"
+          animate={{ scale: isVisible ? [1, 1.06, 1] : 1 }}
+          transition={{ duration: 1.6, ease: "easeInOut" }}
         >
-          <Quote className="h-6 w-6 text-primary" />
+          <Quote className="h-5 w-5 text-primary" />
         </motion.div>
 
         <AnimatePresence mode="wait">
           {isVisible && (
             <motion.div
               key={quoteIndex}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="quote-container"
             >
-              <motion.blockquote
-                className="text-xl md:text-2xl font-medium mb-4 max-w-2xl mx-auto text-center"
-                initial={{ scale: 0.95 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                "{currentQuote.text}"
-              </motion.blockquote>
-
-              <motion.cite
-                className="text-muted-foreground block text-center"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-              >
-                — {currentQuote.author}
-              </motion.cite>
+              <blockquote className="text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto">
+                “{currentQuote.text}”
+              </blockquote>
+              <cite className="mt-5 not-italic text-sm tracking-wide text-muted-foreground block">
+                {currentQuote.author}
+              </cite>
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,7 +1,8 @@
 "use client"
+
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Download, X, Calendar, MapPin, Briefcase, GraduationCap, Star } from "lucide-react"
+import { Download, Mail, MapPin, Phone } from "lucide-react"
 import Image from "next/image"
 
 interface CVPreviewProps {
@@ -9,238 +10,170 @@ interface CVPreviewProps {
   onOpenChange: (open: boolean) => void
 }
 
+const CV_FILE = "/Enock-Kibe-CV.docx"
+
+const skillGroups = [
+  {
+    label: "Platforms",
+    items: [
+      "Microsoft Dynamics 365 Business Central",
+      "Dynamics NAV (C/AL)",
+      "NAV to Business Central conversion",
+    ],
+  },
+  {
+    label: "DevOps & tools",
+    items: ["Docker", "Azure DevOps (CI/CD)", "Git & GitHub"],
+  },
+  {
+    label: "Development",
+    items: [
+      "System integration & APIs",
+      "Database optimization",
+      "Debugging",
+      "Technical documentation",
+      "Code review",
+    ],
+  },
+]
+
+const clients = [
+  {
+    name: "Balozi Sacco",
+    detail: "Board Portal features: events, email and SMS notifications, and automated reminders.",
+  },
+  {
+    name: "Tramon Sacco",
+    detail: "Camera capture in Business Central, payment fixes, and faster system response.",
+  },
+  {
+    name: "Stima Sacco",
+    detail: "Payment module integration, code reviews, QA, production fixes, and workflow docs.",
+  },
+  {
+    name: "Tabasamu Sacco",
+    detail: "Loan deduction controls, self-guarantee fixes, SMS filtering, defaulter alerts, and MICRO Finance reports.",
+  },
+  {
+    name: "Waumini Sacco",
+    detail: "Integration and transaction fixes, plus query tuning that sped processing up by about 30%.",
+  },
+  {
+    name: "Kenya School of Governance",
+    detail: "Student management and course registration fixes, admin reports, and architecture notes.",
+  },
+]
+
 export function CVPreview({ open, onOpenChange }: CVPreviewProps) {
   return (
-    <>
-      <style jsx global>{`
-        [data-radix-dialog-overlay] {
-          z-index: 1001 !important;
-          padding-top: 40px !important;
-        }
-        [data-radix-dialog-content] {
-          z-index: 1001 !important;
-          margin-top: 40px !important;
-        }
-      `}</style>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="max-w-5xl w-[96vw] p-0 overflow-hidden bg-background flex flex-col"
-        style={{ zIndex: 1001, marginTop: '40px', maxHeight: 'calc(92vh - 40px)' }}
-      >
-        {/* ── Sticky header ── */}
-        <div className="shrink-0 sticky top-0 z-10 flex justify-between items-center p-4 bg-background/90 backdrop-blur-sm border-b">
-          <DialogTitle className="text-xl">Enock Kibe - CV Preview</DialogTitle>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="flex items-center gap-2" onClick={() => onOpenChange(false)}>
-              <X className="h-4 w-4" /> Close
-            </Button>
-            <Button size="sm" className="flex items-center gap-2" asChild>
-              <a
-                href="https://rxresu.me/kibexd/enock-kife-it-professional-cybersecurity-focus-safaricom-internship-applicant"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download className="h-4 w-4" /> Download CV
-              </a>
-            </Button>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-4xl w-[min(96vw,56rem)] max-h-[min(92vh,900px)] p-0 gap-0 overflow-hidden bg-background flex flex-col sm:rounded-2xl">
+        <div className="shrink-0 flex items-center justify-between gap-3 border-b px-5 py-4 pr-12">
+          <div>
+            <DialogTitle className="text-base sm:text-lg">Curriculum Vitae</DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm">Enock Kibe Ngunyi</DialogDescription>
           </div>
-        </div>
-
-        {/* ── Scrollable body (flex-1 fills remaining space) ── */}
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="md:col-span-1">
-              <div className="relative w-32 h-32 rounded-full overflow-hidden mx-auto mb-4 border-4 border-primary/20">
-                <Image src="/dp.png?height=300&width=300" alt="Enock Kibe" fill className="object-cover" />
-              </div>
-            </div>
-
-            <div className="md:col-span-2">
-              <h1 className="text-3xl font-bold mb-2">Enock Kibe</h1>
-              <h2 className="text-xl text-muted-foreground mb-4">Full Stack Developer</h2>
-
-              <div className="flex flex-wrap gap-4 text-sm">
-                <div className="flex items-center gap-1">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  <span>Nairobi, Kenya</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Calendar className="h-4 w-4 text-primary" />
-                  <span>Available Immediately</span>
-                </div>
-              </div>
-
-              <p className="mt-4 text-muted-foreground">
-                Passionate Full Stack Developer with expertise in Business Central 365, front-end web development, and
-                ERP systems. Dedicated to creating efficient, user-friendly digital solutions.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-1 space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold mb-3 flex items-center hover-glitch">
-                  <Star className="h-4 w-4 mr-2 text-primary" /> Technical Skills
-                </h3>
-                <div className="space-y-2">
-                  {[
-                    "Microsoft Dynamics 365 Business Central",
-                    "CAL / AL Programming & BC Extensions",
-                    "Navision → Business Central Migration",
-                    "TypeScript & JavaScript (ES6+)",
-                    "React.js / Next.js",
-                    "Node.js & REST / OData APIs",
-                    "SQL & Database Design",
-                    "Python (Scripting & Automation)",
-                    "Docker & Containerization",
-                    "Git / GitHub & CI/CD Pipelines",
-                    "Linux & Windows Server Administration",
-                    "Mobile App Development",
-                    "Cybersecurity Fundamentals",
-                    "ERP Systems Implementation",
-                    "Azure Cloud Fundamentals",
-                    "Agile / Scrum Methodology",
-                  ].map((skill, i) => (
-                    <div key={i} className="flex items-center gap-2 group/skill hover:text-primary transition-colors duration-200 cursor-default">
-                      <div className="w-2 h-2 rounded-full bg-primary shrink-0 group-hover/skill:scale-125 transition-transform"></div>
-                      <span className="text-sm">{skill}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold mb-3 flex items-center hover-glitch">
-                  <Star className="h-4 w-4 mr-2 text-primary" /> Languages
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span>English</span>
-                    <span>Fluent</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Swahili</span>
-                    <span>Native</span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold mb-3 flex items-center hover-glitch">
-                  <Star className="h-4 w-4 mr-2 text-primary" /> Contact
-                </h3>
-                <div className="space-y-2 text-sm">
-                  <p>kibeenock7390@gmail.com</p>
-                  <p>+254 736 663 656</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="md:col-span-2 space-y-8">
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center border-b pb-2 hover-glitch">
-                  <Briefcase className="h-5 w-5 mr-2 text-primary" /> Work Experience
-                </h3>
-
-                <div className="space-y-6">
-                  <div>
-                    <div className="flex justify-between items-start mb-1">
-                      <h4 className="font-medium">Software Developer at Coretec Solutions Africa</h4>
-                      <span className="text-sm text-muted-foreground">July 2024 - Present</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-2">Muthangari Drive, Westlands</p>
-                    <ul className="list-disc list-inside text-sm space-y-1 text-muted-foreground">
-                      <li>Initially joined as Intern (July 2024 - September 2024), retained as Full-time Developer</li>
-                      <li>
-                        Assisted in the development of an Automated Inventory Management System using Microsoft Business
-                        Central
-                      </li>
-                      <li>Gained hands-on experience with REST APIs development and integration</li>
-                      <li>Contributed to the initial development of a Church Management System project</li>
-                      <li>Learnt Docker containerization principles and basic implementation</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between items-start mb-1">
-                      <h4 className="font-medium">Freelance Developer</h4>
-                      <span className="text-sm text-muted-foreground">2021 - Present</span>
-                    </div>
-                    <ul className="list-disc list-inside text-sm space-y-1 text-muted-foreground">
-                      <li>Developed responsive websites for small businesses</li>
-                      <li>Created custom management systems</li>
-                      <li>Implemented secure authentication solutions</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center border-b pb-2 hover-glitch">
-                  <GraduationCap className="h-5 w-5 mr-2 text-primary" /> Education
-                </h3>
-
-                <div className="space-y-6">
-                  <div>
-                    <div className="flex justify-between items-start mb-1">
-                      <h4 className="font-medium">Bachelor of Science in Information Technology (BScIT)</h4>
-                      <span className="text-sm text-muted-foreground">2020 - 2024</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-2">KCA University, Nairobi</p>
-                    <p className="text-sm text-muted-foreground">Graduation: November 29th 2024</p>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between items-start mb-1">
-                      <h4 className="font-medium">Secondary Education (KCSE)</h4>
-                      <span className="text-sm text-muted-foreground">2016 - 2019</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-2">
-                      Nyangwa High School, Kiritiri Town, Embu County
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center border-b pb-2 hover-glitch">
-                  <Star className="h-5 w-5 mr-2 text-primary" /> Projects
-                </h3>
-
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-medium">Umithio Consultancy Website</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Business consultancy website with modern design and lead generation features.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="font-medium">Decentralized Voting System</h4>
-                    <p className="text-sm text-muted-foreground">Secure and transparent voting system for elections.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Sticky footer ── */}
-        <div className="shrink-0 sticky bottom-0 z-10 flex justify-between items-center p-4 bg-background/90 backdrop-blur-sm border-t">
-          <DialogDescription>Download the full CV for complete details</DialogDescription>
-          <Button size="sm" className="flex items-center gap-2" asChild>
-            <a
-              href="https://rxresu.me/kibexd/enock-kife-it-professional-cybersecurity-focus-safaricom-internship-applicant"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Download className="h-4 w-4" /> Download CV
+          <Button size="sm" className="shrink-0" asChild>
+            <a href={CV_FILE} download>
+              <Download className="h-4 w-4" />
+              <span className="hidden sm:inline">Download</span>
             </a>
           </Button>
         </div>
+
+        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+          <div className="flex flex-col sm:flex-row gap-5 sm:items-center pb-6 border-b border-border/70">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-border">
+              <Image src="/dp.png" alt="Enock Kibe" fill className="object-cover" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Enock Kibe Ngunyi</h1>
+              <p className="mt-1 text-sm sm:text-base text-muted-foreground">
+                Software Developer · Microsoft Dynamics 365 Business Central
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Nairobi, Kenya</span>
+                <a href="tel:+254736663656" className="inline-flex items-center gap-1.5 hover:text-foreground"><Phone className="h-3.5 w-3.5" /> +254 736 663 656</a>
+                <a href="mailto:kibeenock7390@gmail.com" className="inline-flex items-center gap-1.5 hover:text-foreground"><Mail className="h-3.5 w-3.5" /> kibeenock7390@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <section className="pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Profile</h2>
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-foreground/90">
+              Software developer with over two years of experience building, fixing, and supporting Microsoft Dynamics 365 Business Central solutions for SACCOs and a government institution in Kenya. Strong in feature development, debugging, database optimization, Docker, and Azure DevOps. Experienced in converting Dynamics NAV systems to Business Central and in supporting CoopMIS. Works closely with senior developers, QA, and consultants.
+            </p>
+          </section>
+
+          <section className="pt-8">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Core skills</h2>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              {skillGroups.map((group) => (
+                <div key={group.label} className="rounded-xl border border-border/70 bg-muted/30 p-4">
+                  <h3 className="text-sm font-semibold">{group.label}</h3>
+                  <ul className="mt-2 space-y-1.5">
+                    {group.items.map((item) => (
+                      <li key={item} className="text-sm text-muted-foreground leading-snug">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="pt-8">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Experience</h2>
+            <div className="mt-3 rounded-xl border border-border/70 p-4 sm:p-5">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="font-semibold">Software Developer, Coretec Solutions Africa</h3>
+                <p className="text-sm text-muted-foreground shrink-0">Oct 2024 – Present</p>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">Nairobi · Intern (Oct 2024 – Apr 2025), then contract from May 2025</p>
+              <ul className="mt-4 space-y-3">
+                {clients.map((client) => (
+                  <li key={client.name} className="text-sm leading-relaxed">
+                    <span className="font-medium">{client.name}. </span>
+                    <span className="text-muted-foreground">{client.detail}</span>
+                  </li>
+                ))}
+                <li className="text-sm leading-relaxed">
+                  <span className="font-medium">Internal DevOps. </span>
+                  <span className="text-muted-foreground">Moved on-premises Business Central apps into Docker and built an Azure DevOps pipeline, cutting deployment time by about 40%.</span>
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <span className="font-medium">CoopMIS, Kenya Re & URA. </span>
+                  <span className="text-muted-foreground">Support CoopMIS for small SACCOs and microfinance institutions, plus Kenya Re and technical support for URA Uganda. Ongoing support for 15 SACCOs.</span>
+                </li>
+                <li className="text-sm leading-relaxed">
+                  <span className="font-medium">NAV to Business Central. </span>
+                  <span className="text-muted-foreground">Experience converting systems from Dynamics NAV to Business Central.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section className="pt-8 pb-2">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Education</h2>
+            <div className="mt-3 space-y-3">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between rounded-xl border border-border/70 px-4 py-3">
+                <div>
+                  <h3 className="text-sm font-semibold">BSc Information Technology</h3>
+                  <p className="text-sm text-muted-foreground">KCA University, Nairobi</p>
+                </div>
+                <p className="text-sm text-muted-foreground">Graduated Nov 2024</p>
+              </div>
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between rounded-xl border border-border/70 px-4 py-3">
+                <div>
+                  <h3 className="text-sm font-semibold">Kenya Certificate of Secondary Education</h3>
+                  <p className="text-sm text-muted-foreground">Nyangwa High School, Embu County</p>
+                </div>
+                <p className="text-sm text-muted-foreground">2016 – 2019</p>
+              </div>
+            </div>
+          </section>
+        </div>
       </DialogContent>
     </Dialog>
-    </>
   )
 }

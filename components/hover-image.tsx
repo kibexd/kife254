@@ -18,6 +18,7 @@ export function HoverImage({
   hoverSrc,
   className = "",
   children,
+  sizes = "(max-width: 768px) 100vw, 480px",
   ...props
 }: HoverImageProps) {
   const [isHovered, setIsHovered] = useState(false)
@@ -35,7 +36,7 @@ export function HoverImage({
           alt={alt}
           fill
           className="hover-image object-cover"
-          sizes="(max-width: 768px) 32px, 32px"
+          sizes={sizes}
         />
         {children}
       </div>

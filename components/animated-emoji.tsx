@@ -5,73 +5,58 @@ import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 const techEmojis = [
-  // Dev fundamentals
   "⚡", "💻", "🚀", "🔥", "🌐", "🤖", "🧠",
-  // Code & tools
   "{ }", "< />", "🛠️", "🔧", "⚙️", "🔩", "🧩",
-  // Data & AI
   "📡", "🔬", "🧬", "📊", "📈", "🗄️", "☁️",
-  // Security & infra
   "🔐", "🛡️", "🔑", "🖧", "🏗️", "🐳", "🐧",
-  // Devices & signals
-  "📱", "🖥️", "⌨️", "🕹️", "📡", "💾", "💿",
-  // Fun / vibe
+  "📱", "🖥️", "⌨️", "🕹️", "💾", "💿",
   "✨", "🌟", "💡", "🎯", "🏆", "🎮", "🔮",
 ]
 
 export function AnimatedEmoji() {
   const [currentEmojiIndex, setCurrentEmojiIndex] = useState(0)
   const [isGlitching, setIsGlitching] = useState(false)
-  const [manualGlitch, setManualGlitch] = useState(false)
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    let swap = 0
+    let settle = 0
+    const interval = window.setInterval(() => {
       setIsGlitching(true)
-
-      // Change emoji at peak of glitch so the swap is hidden inside the distortion
-      setTimeout(() => {
+      swap = window.setTimeout(() => {
         setCurrentEmojiIndex((prev) => (prev + 1) % techEmojis.length)
-      }, 150)
+      }, 180)
+      settle = window.setTimeout(() => setIsGlitching(false), 620)
+    }, 3200)
 
-      // Hold glitch for full animation duration
-      setTimeout(() => {
-        setIsGlitching(false)
-      }, 550)
-    }, 2500) // Change every 2.5 seconds so glitch is more frequent
-
-    return () => clearInterval(interval)
+    return () => {
+      window.clearInterval(interval)
+      window.clearTimeout(swap)
+      window.clearTimeout(settle)
+    }
   }, [])
 
-  const handleClick = () => {
-    setManualGlitch(true)
-    setCurrentEmojiIndex((prevIndex) => (prevIndex + 1) % techEmojis.length)
-    
-    setTimeout(() => {
-      setManualGlitch(false)
-    }, 800)
-  }
+  const glyph = techEmojis[currentEmojiIndex]
 
   return (
     <AnimatePresence mode="wait">
       <motion.span
         key={currentEmojiIndex}
-        initial={{ opacity: 0, scale: 0.6, y: -12 }}
-        animate={{ opacity: 1, scale: 1,   y: 0 }}
-        exit={{    opacity: 0, scale: 1.3,  y: 12 }}
-        transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
-        onClick={handleClick}
-        className={cn(
-          "inline-block cursor-pointer select-none leading-none",
-          (isGlitching || manualGlitch) && "glitch-emoji cyber-glitch"
-        )}
-        style={{
-          transformOrigin: 'center',
-          fontSize: 'clamp(2rem, 4vw, 3rem)',
+        data-glyph={glyph}
+        initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        exit={{ opacity: 0, y: -6, filter: "blur(3px)" }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        onClick={() => {
+          setIsGlitching(true)
+          setCurrentEmojiIndex((prev) => (prev + 1) % techEmojis.length)
+          window.setTimeout(() => setIsGlitching(false), 620)
         }}
-        whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
-        whileTap={{ scale: 0.9 }}
+        className={cn("emoji-glitch cursor-pointer select-none", isGlitching && "is-glitching")}
+        style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
       >
-        {techEmojis[currentEmojiIndex]}
+        {glyph}
       </motion.span>
     </AnimatePresence>
   )
