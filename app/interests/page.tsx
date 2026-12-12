@@ -37,10 +37,10 @@ export default function InterestsPage() {
       title: "Urban Utility and Nature",
       description:
         "A wooden electric pole intertwined with lush greenery, blending urban infrastructure with natural surroundings.",
-      image: "/pole.jpg?height=400&width=600",
+      image: "/pole.jpg",
       category: "Landscape",
       gallery: [
-        "/pole.jpg?height=800&width=1200",
+        "/pole.jpg",
         // "/placeholder.svg?height=800&width=1200",
         // "/placeholder.svg?height=800&width=1200",
       ],
@@ -49,10 +49,10 @@ export default function InterestsPage() {
       title: "Skateboarding in the Suburbs",
       description:
         "A young skateboarder performing a trick on a quiet, sunlit suburban road, capturing the spirit of freedom and motion.",
-      image: "/sb.jpg?height=400&width=600",
+      image: "/sb.jpg",
       category: "Wildlife",
       gallery: [
-        "/sb.JPG?height=800&width=1200",
+        "/sb.jpg",
         // "/placeholder.svg?height=800&width=1200",
         // "/placeholder.svg?height=800&width=1200",
       ],
@@ -61,10 +61,10 @@ export default function InterestsPage() {
       title: "Evening Drive",
       description:
         "A car cruising down a tranquil, tree-lined road under the bright evening sun, reflecting a peaceful journey.",
-      image: "/ed.JPG?height=400&width=600",
+      image: "/ed.jpg",
       category: "Nature",
       gallery: [
-        "/ed.jpg?height=800&width=1200",
+        "/ed.jpg",
         // "/placeholder.svg?height=800&width=1200",
         // "/placeholder.svg?height=800&width=1200",
       ],

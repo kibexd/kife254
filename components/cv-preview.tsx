@@ -2,7 +2,7 @@
 
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Download, Mail, MapPin, Phone } from "lucide-react"
+import { Award, Download, Mail, MapPin, Phone } from "lucide-react"
 import Image from "next/image"
 
 interface CVPreviewProps {
@@ -17,6 +17,7 @@ const skillGroups = [
     label: "Platforms",
     items: [
       "Microsoft Dynamics 365 Business Central",
+      "AL (Application Language)",
       "Dynamics NAV (C/AL)",
       "NAV to Business Central conversion",
     ],
@@ -67,7 +68,7 @@ const clients = [
 export function CVPreview({ open, onOpenChange }: CVPreviewProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl w-[min(96vw,56rem)] max-h-[min(92vh,900px)] p-0 gap-0 overflow-hidden bg-background flex flex-col sm:rounded-2xl">
+      <DialogContent className="!flex h-[min(92dvh,900px)] max-h-[min(92dvh,900px)] w-[min(96vw,56rem)] max-w-4xl flex-col gap-0 overflow-hidden bg-background p-0 sm:rounded-2xl">
         <div className="shrink-0 flex items-center justify-between gap-3 border-b px-5 py-4 pr-12">
           <div>
             <DialogTitle className="text-base sm:text-lg">Curriculum Vitae</DialogTitle>
@@ -81,7 +82,7 @@ export function CVPreview({ open, onOpenChange }: CVPreviewProps) {
           </Button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-8">
           <div className="flex flex-col sm:flex-row gap-5 sm:items-center pb-6 border-b border-border/70">
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-border">
               <Image src="/dp.png" alt="Enock Kibe" fill className="object-cover" />
@@ -150,6 +151,35 @@ export function CVPreview({ open, onOpenChange }: CVPreviewProps) {
                   <span className="text-muted-foreground">Experience converting systems from Dynamics NAV to Business Central.</span>
                 </li>
               </ul>
+            </div>
+          </section>
+
+          <section className="pt-8">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Certification</h2>
+            <div className="mt-3 rounded-xl border border-border/70 px-4 py-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <Award className="h-4 w-4 text-primary" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold leading-snug">
+                    Microsoft Certified: Dynamics 365 Business Central Developer Associate (MB-820)
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">Microsoft · Issued Mar 2026 · Expires Mar 2027</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Credential ID 20F8275888DE5647</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Validates AL development for Business Central, including application design, data, and extensibility.
+                  </p>
+                  <a
+                    href="https://learn.microsoft.com/en-us/users/enockkibe-6406/credentials/20f8275888de5647"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block text-sm text-primary hover:underline"
+                  >
+                    Show credential
+                  </a>
+                </div>
+              </div>
             </div>
           </section>
 

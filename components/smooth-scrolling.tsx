@@ -34,6 +34,10 @@ export function SmoothScrolling() {
 
       // Handle wheel events for smooth scrolling
       const handleWheel = (e: WheelEvent) => {
+        const node = e.target as HTMLElement | null
+        // Dialogs and other inner scroll areas should scroll themselves.
+        if (node?.closest("[role='dialog'], [data-scroll-owner]")) return
+
         e.preventDefault()
         targetY += e.deltaY * 1.2
         targetY = Math.max(0, Math.min(targetY, document.body.scrollHeight - window.innerHeight))

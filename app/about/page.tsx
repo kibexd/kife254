@@ -718,6 +718,19 @@ export default function AboutPage() {
             </div>
 
             <TabsContent value="education" className="mt-0">
+              <div className="mb-6 rounded-2xl border border-border/70 bg-card p-5">
+                <h3 className="font-semibold leading-snug">Microsoft Certified: Dynamics 365 Business Central Developer Associate</h3>
+                <p className="mt-1 text-sm text-primary">MB-820 · Microsoft</p>
+                <p className="mt-1 text-sm text-muted-foreground">Issued March 2026 · Expires March 2027 · ID 20F8275888DE5647</p>
+                <a
+                  href="https://learn.microsoft.com/en-us/users/enockkibe-6406/credentials/20f8275888de5647"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-sm text-primary hover:underline"
+                >
+                  Show credential
+                </a>
+              </div>
               <div className="timeline-container py-4" ref={ref}>
                 {educationItems.map((item, index) => (
                   <TimelineItem key={index} item={item} index={index} type="education" />
